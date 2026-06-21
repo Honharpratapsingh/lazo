@@ -1,0 +1,398 @@
+/* Global input overrides — kill browser autofill white */
+input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"] {
+  background-color: #1E1E1E !important;
+  color: #F5F5F5 !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #1E1E1E inset !important;
+  -webkit-text-fill-color: #F5F5F5 !important;
+  transition: background-color 5000s ease-in-out 0s;
+  caret-color: #F5F5F5;
+}
+
+/* Fix 1: Login & Signup Pages */
+.lazo-auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0A0A0A;
+}
+
+.lazo-auth-container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lazo-logo-block {
+  width: 72px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: #FFFFFF;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+}
+
+.lazo-auth-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.lazo-auth-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+
+.lazo-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lazo-input {
+  background: rgba(10, 10, 10, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 16px !important;
+  height: 52px !important;
+  padding: 0 16px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(10px) !important;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.lazo-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.lazo-input:focus {
+  border-color: rgba(255, 255, 255, 0.40) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06) !important;
+}
+
+.lazo-btn {
+  background: #FFFFFF !important;
+  color: #0A0A0A !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  width: 100%;
+  height: 52px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.lazo-btn:hover {
+  background: rgba(255, 255, 255, 0.90) !important;
+}
+
+.lazo-btn:active {
+  transform: scale(0.98);
+}
+
+.lazo-auth-footer {
+  margin-top: 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.50);
+}
+
+.lazo-auth-footer a {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lazo-auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Fix 2: Dashboard */
+.lazo-navbar {
+  height: 56px;
+  background: rgba(10, 10, 10, 0.70) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.lazo-navbar-brand {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #FFFFFF;
+}
+
+.lazo-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lazo-navbar-user {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.50);
+}
+
+.lazo-logout-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  border-radius: 20px !important;
+  padding: 6px 16px !important;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lazo-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.lazo-dashboard-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.lazo-search-wrap {
+  margin: 16px 20px 20px 20px;
+  position: relative;
+}
+
+.lazo-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555555;
+  font-size: 16px;
+}
+
+.lazo-search-input {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 12px !important;
+  height: 44px !important;
+  padding: 0 16px 0 40px !important;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.lazo-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.lazo-tabs {
+  display: flex;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin: 0 20px;
+  gap: 24px;
+}
+
+.lazo-tab {
+  background: transparent !important;
+  border: none !important;
+  padding: 12px 0 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  color: rgba(255, 255, 255, 0.40) !important;
+  cursor: pointer;
+  position: relative;
+}
+
+.lazo-tab.active {
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+}
+
+.lazo-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #FFFFFF;
+}
+
+.lazo-contact-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.lazo-contact-item {
+  height: 72px;
+  background: transparent !important;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  position: relative;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.lazo-contact-item:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.lazo-avatar-wrap {
+  position: relative;
+  margin-right: 16px;
+}
+
+.lazo-avatar {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #FFFFFF;
+}
+
+.lazo-online-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background: #4ADE80;
+  border: 2px solid #0A0A0A;
+  border-radius: 50%;
+}
+
+.lazo-contact-middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lazo-contact-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+
+.lazo-contact-sub {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.lazo-contact-right {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #555555;
+}
+
+.lazo-contact-divider {
+  position: absolute;
+  bottom: 0;
+  left: 84px; /* 20px padding + 48px avatar + 16px margin */
+  right: 20px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lazo-new-group-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  border-radius: 20px !important;
+  padding: 6px 16px !important;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+.lazo-new-group-btn:hover {
+  background: #242424 !important;
+}
+
+.lazo-strength-bars {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.lazo-strength-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #2A2A2A;
+  transition: background 0.3s;
+}
+
+.lazo-strength-bar.active {
+  background: #FFFFFF;
+}

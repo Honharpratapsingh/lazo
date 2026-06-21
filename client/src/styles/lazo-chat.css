@@ -1,0 +1,937 @@
+/* ═══════════════════════════════════════
+   Lazo Chat — Premium Monochrome Design
+   ═══════════════════════════════════════ */
+
+/* ── Chat page layout ── */
+.lazo-chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #0A0A0A;
+}
+
+/* ── Header ── */
+.lazo-chat-header {
+  height: 60px;
+  min-height: 60px;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  z-index: 10;
+}
+
+.lazo-chat-back {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.lazo-chat-back:hover {
+  background: #242424;
+}
+
+.lazo-chat-avatar {
+  width: 36px;
+  height: 36px;
+  background: #2A2A2A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #F5F5F5;
+  flex-shrink: 0;
+}
+
+.lazo-chat-peer-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lazo-chat-peer-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.lazo-chat-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.lazo-chat-status.online {
+  color: #4ADE80;
+}
+
+.lazo-chat-status.offline {
+  color: rgba(255, 255, 255, 0.40);
+}
+
+.lazo-chat-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.lazo-chat-status.online .lazo-chat-status-dot {
+  background: #4ADE80;
+}
+
+.lazo-chat-status.offline .lazo-chat-status-dot {
+  background: #555555;
+}
+
+/* ── Message area ── */
+.lazo-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lazo-chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lazo-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lazo-chat-messages::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 2px;
+}
+
+.lazo-chat-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555555;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+/* ── Error banner ── */
+.lazo-chat-error {
+  padding: 8px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fecaca;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ── Message bubbles ── */
+.lazo-msg-row {
+  display: flex;
+  margin-bottom: 2px;
+}
+
+.lazo-msg-row--sent {
+  justify-content: flex-end;
+}
+
+.lazo-msg-row--received {
+  justify-content: flex-start;
+}
+
+.lazo-msg-avatar-col {
+  width: 28px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.lazo-msg-avatar {
+  width: 28px;
+  height: 28px;
+  background: #1E1E1E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  color: #F5F5F5;
+}
+
+.lazo-msg-content {
+  max-width: 65%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lazo-msg-sender-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #888888;
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+
+/* Received bubble */
+.lazo-bubble {
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.lazo-bubble--received {
+  background: rgba(30, 30, 30, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border-radius: 4px 16px 16px 16px;
+}
+
+/* Sent bubble */
+.lazo-bubble--sent {
+  background: #FFFFFF;
+  color: #0A0A0A;
+  border-radius: 16px 4px 16px 16px;
+}
+
+/* ── File attachments inside bubbles ── */
+.lazo-bubble-image {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 6px;
+  object-fit: cover;
+}
+
+.lazo-bubble-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+.lazo-bubble--received .lazo-bubble-file {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lazo-bubble-file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lazo-bubble-file-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lazo-bubble-file-size {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.lazo-bubble-file-download {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.lazo-bubble--received .lazo-bubble-file-download {
+  background: rgba(255, 255, 255, 0.1);
+  color: #F5F5F5;
+}
+
+.lazo-bubble--sent .lazo-bubble-file-download {
+  background: rgba(0, 0, 0, 0.1);
+  color: #0A0A0A;
+}
+
+/* ── Timestamp & meta row ── */
+.lazo-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 0 2px;
+}
+
+.lazo-msg-row--sent .lazo-msg-meta {
+  justify-content: flex-end;
+}
+
+.lazo-msg-row--received .lazo-msg-meta {
+  justify-content: flex-start;
+}
+
+.lazo-msg-time {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.40);
+}
+
+.lazo-msg-row--sent .lazo-msg-time {
+  color: rgba(255, 255, 255, 0.40);
+}
+
+.lazo-msg-verified {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.40);
+}
+
+.lazo-msg-read {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.40);
+  letter-spacing: -2px;
+}
+
+/* ── Self-destruct ── */
+.lazo-msg-destruct {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #888888;
+  margin-top: 4px;
+}
+
+.lazo-destruct-bar {
+  height: 2px;
+  width: 60px;
+  background: #2A2A2A;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.lazo-destruct-bar-fill {
+  height: 100%;
+  background: #888888;
+  border-radius: 1px;
+  transition: width 1s linear;
+}
+
+/* ── Reactions ── */
+.lazo-reactions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.lazo-reaction-pill {
+  background: rgba(30, 30, 30, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  padding: 2px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lazo-reaction-pill:hover {
+  background: #242424;
+}
+
+.lazo-reaction-pill.has-reacted {
+  border-color: #FFFFFF;
+}
+
+/* ── Emoji picker ── */
+.lazo-emoji-picker {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.lazo-msg-row:hover .lazo-emoji-picker {
+  opacity: 1;
+}
+
+.lazo-emoji-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.lazo-emoji-btn:hover {
+  background: #1E1E1E;
+}
+
+/* ── Lightbox ── */
+.lazo-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.lazo-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: #1E1E1E;
+  border: 1px solid #2A2A2A;
+  border-radius: 50%;
+  color: #F5F5F5;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lazo-lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* ── Composer / Input bar ── */
+.lazo-chat-composer {
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.lazo-composer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+}
+
+/* Upload progress */
+.lazo-upload-progress-wrap {
+  height: 3px;
+  background: #1E1E1E;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.lazo-upload-progress-bar {
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* File preview strip */
+.lazo-file-preview-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  background: #1E1E1E;
+  border: 1px solid #2A2A2A;
+  border-radius: 12px;
+}
+
+.lazo-file-preview-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.lazo-file-preview-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lazo-file-preview-icon {
+  font-size: 20px;
+}
+
+.lazo-file-preview-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #F5F5F5;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lazo-file-preview-size {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #555555;
+}
+
+.lazo-file-preview-remove {
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 18px;
+  cursor: pointer;
+  margin-left: auto;
+  padding: 4px 8px;
+}
+
+.lazo-file-preview-remove:hover {
+  color: #F5F5F5;
+}
+
+/* Attach button */
+.lazo-attach-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.60);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.lazo-attach-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+/* Text input */
+.lazo-chat-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 22px !important;
+  height: 44px !important;
+  padding: 0 16px !important;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  line-height: 44px;
+  min-width: 0;
+  transition: border-color 0.2s;
+}
+
+.lazo-chat-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.lazo-chat-input:focus {
+  border-color: #FFFFFF !important;
+}
+
+/* AI pill button */
+.lazo-ai-pill {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  border-radius: 20px !important;
+  padding: 6px 14px !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.lazo-ai-pill:hover {
+  background: #242424 !important;
+}
+
+/* Self destruct pill */
+.lazo-destruct-pill {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  border-radius: 20px !important;
+  padding: 6px 14px !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.lazo-destruct-pill:hover {
+  background: #242424 !important;
+}
+
+.lazo-destruct-pill.is-active {
+  border-color: #FFFFFF !important;
+}
+
+.lazo-destruct-select {
+  background: #1E1E1E;
+  border: 1px solid #2A2A2A;
+  border-radius: 12px;
+  color: #F5F5F5;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 4px 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Send button */
+.lazo-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  font-size: 18px;
+}
+
+.lazo-send-btn--idle {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.50);
+}
+
+.lazo-send-btn--active {
+  background: #FFFFFF;
+  color: #0A0A0A;
+}
+
+.lazo-send-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ═══════════════════════════════════════
+   Group Chat — Settings Panel
+   ═══════════════════════════════════════ */
+
+.lazo-chat-peer-clickable {
+  cursor: pointer;
+}
+
+.lazo-chat-peer-clickable:hover .lazo-chat-peer-name {
+  text-decoration: underline;
+}
+
+.lazo-chat-member-count {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1;
+}
+
+.lazo-settings-icon {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.lazo-settings-icon:hover {
+  color: #FFFFFF;
+}
+
+/* Overlay */
+.lazo-settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Panel */
+.lazo-settings-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  background: rgba(14, 14, 14, 0.92);
+  backdrop-filter: blur(30px);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: lazo-slide-in 0.25s ease;
+}
+
+@keyframes lazo-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.lazo-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid #2A2A2A;
+}
+
+.lazo-settings-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.lazo-settings-close {
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.lazo-settings-close:hover {
+  color: #F5F5F5;
+}
+
+.lazo-settings-section {
+  padding: 16px 20px;
+}
+
+.lazo-settings-section-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #555555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+/* Member list item */
+.lazo-member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #1E1E1E;
+}
+
+.lazo-member-avatar {
+  width: 40px;
+  height: 40px;
+  background: #1E1E1E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #F5F5F5;
+  flex-shrink: 0;
+}
+
+.lazo-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lazo-member-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #FFFFFF;
+}
+
+.lazo-member-role {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 2px 8px;
+  color: rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+
+.lazo-member-remove {
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.40);
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.lazo-member-remove:hover {
+  color: #FFFFFF;
+}
+
+.lazo-add-member-input {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 22px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.lazo-add-member-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.lazo-add-user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #1E1E1E;
+}
+
+.lazo-add-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lazo-add-user-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #F5F5F5;
+}
+
+.lazo-add-user-email {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #555555;
+}
+
+.lazo-add-user-btn {
+  background: #1E1E1E;
+  border: 1px solid #2A2A2A;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #F5F5F5;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.lazo-add-user-btn:hover {
+  background: #242424;
+}
+
+/* Delete group button */
+.lazo-delete-group-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: auto;
+}
+
+.lazo-delete-group-btn:hover {
+  border-color: rgba(255, 255, 255, 0.50);
+  color: #FFFFFF;
+}
+
