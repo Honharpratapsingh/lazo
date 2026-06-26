@@ -191,6 +191,47 @@ function socketHandler(io, socketMapFns = userSocketMapFns) {
       }
     });
 
+    // ── WebRTC Signaling ─────────────────────────────────────────────────
+    socket.on('callUser', ({ userToCall, signalData, from, callerName, callType }) => {
+      const targetSocketId = getSocketId(userToCall);
+      if (targetSocketId) {
+        io.to(targetSocketId).emit('incomingCall', {
+          signal: signalData,
+          from,
+          callerName,
+          callType,
+        });
+      }
+    });
+
+    socket.on('answerCall', ({ signal, to }) => {
+      const callerSocketId = getSocketId(to);
+      if (callerSocketId) {
+        io.to(callerSocketId).emit('callAccepted', { signal });
+      }
+    });
+
+    socket.on('rejectCall', ({ to }) => {
+      const callerSocketId = getSocketId(to);
+      if (callerSocketId) {
+        io.to(callerSocketId).emit('callRejected');
+      }
+    });
+
+    socket.on('endCall', ({ to }) => {
+      const targetSocketId = getSocketId(to);
+      if (targetSocketId) {
+        io.to(targetSocketId).emit('callEnded');
+      }
+    });
+
+    socket.on('iceCandidate', ({ candidate, to }) => {
+      const targetSocketId = getSocketId(to);
+      if (targetSocketId) {
+        io.to(targetSocketId).emit('iceCandidate', { candidate });
+      }
+    });
+
     socket.on('disconnect', () => {
       const disconnectedUserId = removeUser(socket.id);
       if (disconnectedUserId) {

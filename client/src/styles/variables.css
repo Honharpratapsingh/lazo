@@ -16,6 +16,8 @@
   --color-online:          #4ADE80;
 
   /* Typography */
+  --font-size-base:  15px;
+  --font-family-base: 'Inter', sans-serif;
   --text-xs:    11px;
   --text-sm:    13px;
   --text-base:  15px;
@@ -49,4 +51,139 @@
   --shadow-md:   0 4px 16px rgba(0,0,0,0.5);
   --shadow-lg:   0 8px 32px rgba(0,0,0,0.6);
   --shadow-glow: 0 0 20px rgba(255,255,255,0.06);
+}
+
+/* ── Light Theme Overrides ── */
+[data-theme="light"] {
+  --color-bg-primary:      #FFFFFF;
+  --color-bg-secondary:    #F5F5F5;
+  --color-bg-tertiary:     #EBEBEB;
+  --color-border:          #D4D4D4;
+  --color-surface-hover:   #E8E8E8;
+  --color-text-primary:    #1A1A1A;
+  --color-text-secondary:  #666666;
+  --color-text-muted:      #999999;
+  --color-white:           #000000;
+}
+
+[data-theme="light"] body {
+  background: #F5F5F5;
+  color: #1A1A1A;
+}
+
+[data-theme="light"] .lazo-navbar,
+[data-theme="light"] .lazo-chat-header,
+[data-theme="light"] .lazo-chat-composer {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom-color: #D4D4D4;
+}
+
+[data-theme="light"] .lazo-navbar-brand,
+[data-theme="light"] .lazo-navbar-user,
+[data-theme="light"] .lazo-chat-peer-name,
+[data-theme="light"] .lazo-contact-name {
+  color: #1A1A1A;
+}
+
+[data-theme="light"] .lazo-contact-sub,
+[data-theme="light"] .lazo-msg-time {
+  color: #666666;
+}
+
+[data-theme="light"] .lazo-chat-input {
+  background: rgba(0, 0, 0, 0.04);
+  color: #1A1A1A;
+  border-color: #D4D4D4;
+}
+
+[data-theme="light"] .lazo-chat-input::placeholder {
+  color: #999999;
+}
+
+[data-theme="light"] .lazo-bubble--sent {
+  background: #0A84FF;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .lazo-bubble--received {
+  background: #E8E8E8;
+  color: #1A1A1A;
+}
+
+[data-theme="light"] .lazo-contact-item {
+  border-bottom-color: #E8E8E8;
+}
+
+[data-theme="light"] .lazo-contact-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .lazo-logout-btn {
+  color: #1A1A1A;
+  border-color: #D4D4D4;
+}
+
+[data-theme="light"] .lazo-search-input {
+  background: rgba(0, 0, 0, 0.04);
+  color: #1A1A1A;
+  border-color: #D4D4D4;
+}
+
+[data-theme="light"] .lazo-tab {
+  color: #666666;
+}
+
+[data-theme="light"] .lazo-tab.active {
+  color: #1A1A1A;
+  border-bottom-color: #1A1A1A;
+}
+
+[data-theme="light"] .profile-overlay {
+  background: rgba(245, 245, 245, 0.88) !important;
+}
+
+[data-theme="light"] .profile-info-card,
+[data-theme="light"] .settings-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: #D4D4D4 !important;
+}
+
+[data-theme="light"] .settings-row {
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .profile-title,
+[data-theme="light"] .profile-info-value {
+  color: #1A1A1A;
+}
+
+[data-theme="light"] .settings-label,
+[data-theme="light"] .settings-value {
+  color: #1A1A1A;
+}
+
+[data-theme="light"] .settings-section-header {
+  color: #666666 !important;
+}
+
+[data-theme="light"] .settings-pill,
+[data-theme="light"] .settings-theme-card {
+  background: rgba(0, 0, 0, 0.04) !important;
+  color: #1A1A1A !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="light"] .settings-pill.active,
+[data-theme="light"] .settings-theme-card.active {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+  border-color: #1A1A1A !important;
+}
+
+[data-theme="light"] .settings-toggle-slider {
+  background: #D4D4D4;
+}
+
+[data-theme="light"] .settings-toggle input:checked + .settings-toggle-slider {
+  background: #0A84FF;
 }

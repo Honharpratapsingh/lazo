@@ -6,6 +6,8 @@ import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import GroupChat from './pages/GroupChat.jsx';
 import AuthCallback from './pages/AuthCallback.jsx';
+import Profile from './pages/Profile.jsx';
+import Settings from './pages/Settings.jsx';
 
 function ProtectedRoute() {
   const { accessToken, loading } = useAuth();
@@ -35,6 +37,8 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/chat/:userId" element={<Chat />} />
         <Route path="/group/:groupId" element={<GroupChat />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>

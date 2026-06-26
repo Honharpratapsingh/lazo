@@ -119,6 +119,17 @@ export function AuthProvider({ children }) {
     clearStorage();
   }, [accessToken]);
 
+  const updateUser = useCallback((updates) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, ...updates };
+      try {
+        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(next));
+      } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
@@ -128,6 +139,7 @@ export function AuthProvider({ children }) {
       login,
       logout,
       signup,
+      updateUser,
       getErrorMessage,
     }),
     [
@@ -138,6 +150,7 @@ export function AuthProvider({ children }) {
       login,
       logout,
       signup,
+      updateUser,
     ]
   );
 

@@ -194,6 +194,8 @@ export default function Dashboard() {
     }
   };
 
+  const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
   const renderContacts = () => {
     if (contacts.length === 0) {
       return (
@@ -205,7 +207,11 @@ export default function Dashboard() {
     return contacts.map((c) => (
       <Link key={c.id} to={`/chat/${c.id}`} className="lazo-contact-item contact-hover">
         <div className="lazo-avatar-wrap">
-          <div className="lazo-avatar">{initialLetter(c.name)}</div>
+          {c.avatar ? (
+            <img src={`${backendUrl}${c.avatar}`} alt="" className="lazo-avatar lazo-avatar-photo" />
+          ) : (
+            <div className="lazo-avatar">{initialLetter(c.name)}</div>
+          )}
           {onlineUsers.includes(String(c.id)) && <div className="lazo-online-dot online-dot"></div>}
         </div>
         <div className="lazo-contact-middle">

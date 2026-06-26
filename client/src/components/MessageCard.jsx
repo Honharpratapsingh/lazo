@@ -31,6 +31,7 @@ export default function MessageCard({
   message,
   currentUserId,
   senderName,
+  senderAvatar,
   verified,
   onDestruct,
   onReact,
@@ -102,9 +103,17 @@ export default function MessageCard({
       {/* Avatar column for received messages */}
       {!isSent && (
         <div className="lazo-msg-avatar-col">
-          <div className={`lazo-msg-avatar ${!senderName || senderName === 'Unknown' ? 'avatar-shimmer' : ''}`}>
-            {initialFromName(displayName)}
-          </div>
+          {senderAvatar ? (
+            <img
+              src={`${backendUrl}${senderAvatar}`}
+              alt=""
+              className={`lazo-msg-avatar lazo-msg-avatar-photo ${!senderName || senderName === 'Unknown' ? 'avatar-shimmer' : ''}`}
+            />
+          ) : (
+            <div className={`lazo-msg-avatar ${!senderName || senderName === 'Unknown' ? 'avatar-shimmer' : ''}`}>
+              {initialFromName(displayName)}
+            </div>
+          )}
         </div>
       )}
 

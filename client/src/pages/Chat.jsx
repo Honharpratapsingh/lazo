@@ -6,6 +6,8 @@ import AIPanel from '../components/AIPanel.jsx';
 import { MessageListSkeleton } from '../components/SkeletonLoader.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useSocket } from '../context/SocketContext.jsx';
+import { useCall } from '../context/CallContext.jsx';
+import { useSettings } from '../context/SettingsContext.jsx';
 import { destructMessage, getMessages, markAsRead, sendMessage, reactToMessage, uploadFile } from '../api/messages.js';
 import { getUsers } from '../api/users.js';
 import {
@@ -21,6 +23,8 @@ export default function Chat() {
   const { userId } = useParams();
   const { user, accessToken, getErrorMessage } = useAuth();
   const { socket, isConnected, onlineUsers } = useSocket();
+  const { startCall } = useCall();
+  const { settings } = useSettings();
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -30,6 +34,7 @@ export default function Chat() {
   const [destructAfter, setDestructAfter] = useState(3);
   const [isPeerTyping, setIsPeerTyping] = useState(false);
   const [peerName, setPeerName] = useState('Conversation');
+  const [peerAvatar, setPeerAvatar] = useState(null);
   const [timeLeftByMessage, setTimeLeftByMessage] = useState({});
   const [showAIPanel, setShowAIPanel] = useState(false);
   
@@ -54,7 +59,7 @@ export default function Chat() {
 
   const { toasts, removeToast, showWarning } = useToast();
 
-  // Fetch peer name from API
+  // Fetch peer name and avatar from API
   useEffect(() => {
     if (!userId || !accessToken) return;
     let cancelled = false;
@@ -64,12 +69,17 @@ export default function Chat() {
         const users = res.data?.data;
         if (Array.isArray(users)) {
           const peer = users.find((u) => String(u.id) === String(userId));
-          if (peer) setPeerName(peer.name);
+          if (peer) {
+            setPeerName(peer.name);
+            setPeerAvatar(peer.avatar || null);
+          }
         }
       })
       .catch(() => {});
     return () => { cancelled = true; };
   }, [userId, accessToken]);
+
+  const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
   const scrollToBottom = useCallback(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -483,7 +493,11 @@ export default function Chat() {
           ←
         </Link>
         <div className={`lazo-chat-avatar ${loading ? 'avatar-shimmer' : ''}`}>
-          {!loading ? peerName.charAt(0).toUpperCase() : ''}
+          {!loading && peerAvatar ? (
+            <img src={`${backendUrl}${peerAvatar}`} alt="" className="lazo-chat-avatar-img" />
+          ) : (
+            !loading ? peerName.charAt(0).toUpperCase() : ''
+          )}
         </div>
         <div className="lazo-chat-peer-info">
           <div className="lazo-chat-peer-name">{peerName}</div>
@@ -491,6 +505,31 @@ export default function Chat() {
             <span className={`lazo-chat-status-dot ${isPeerOnline ? 'online-dot' : ''}`} />
             {isPeerOnline ? 'Online' : 'Offline'}
           </div>
+        </div>
+        <div className="lazo-chat-header-actions">
+          <button
+            type="button"
+            className="chat-call-btn"
+            onClick={() => startCall(userId, 'voice', peerName, peerAvatar)}
+            aria-label="Voice call"
+            title="Voice call"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2z"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="chat-call-btn"
+            onClick={() => startCall(userId, 'video', peerName, peerAvatar)}
+            aria-label="Video call"
+            title="Video call"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </button>
         </div>
       </header>
 
@@ -516,6 +555,7 @@ export default function Chat() {
                 message={{ ...m, message: m.decryptedText ?? m.message }}
                 currentUserId={currentUserId}
                 senderName={senderName}
+                senderAvatar={isSent ? user?.avatar : peerAvatar}
                 verified={m.verified}
                 onDestruct={handleManualDestruct}
                 onReact={handleReact}
@@ -641,7 +681,7 @@ export default function Chat() {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              if (e.key === 'Enter' && !e.shiftKey && settings.enterToSend) {
                 e.preventDefault();
                 handleSend(e);
               }

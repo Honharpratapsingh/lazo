@@ -6,6 +6,7 @@ import AIPanel from '../components/AIPanel.jsx';
 import { MessageListSkeleton } from '../components/SkeletonLoader.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useSocket } from '../context/SocketContext.jsx';
+import { useSettings } from '../context/SettingsContext.jsx';
 import { destructMessage, getGroupMessages, markAsRead, sendMessage, reactToMessage, uploadFile } from '../api/messages.js';
 import { getGroups, addMember, removeMember, deleteGroup } from '../api/groups.js';
 import { getUsers } from '../api/users.js';
@@ -16,6 +17,7 @@ export default function GroupChat() {
   const { groupId } = useParams();
   const { user, accessToken, getErrorMessage } = useAuth();
   const { socket, isConnected } = useSocket();
+  const { settings } = useSettings();
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -730,7 +732,7 @@ export default function GroupChat() {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              if (e.key === 'Enter' && !e.shiftKey && settings.enterToSend) {
                 e.preventDefault();
                 handleSend(e);
               }

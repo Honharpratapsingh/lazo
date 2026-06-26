@@ -28,6 +28,15 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: null,
   },
+  settings: {
+    theme: { type: String, default: 'dark' },
+    fontSize: { type: String, default: 'medium' },
+    fontFamily: { type: String, default: 'inter' },
+    messageSound: { type: Boolean, default: true },
+    notificationsEnabled: { type: Boolean, default: true },
+    enterToSend: { type: Boolean, default: true },
+    language: { type: String, default: 'en' },
+  },
   refreshToken: {
     type: String,
     default: null,
