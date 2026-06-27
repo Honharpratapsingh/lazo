@@ -18,22 +18,6 @@
 
 ---
 
-## 📸 Screenshots
-
-| Login | Dashboard |
-|-------|-----------|
-| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
-
-| Chat | Group Chat |
-|------|------------|
-| ![Chat](docs/screenshots/chat.png) | ![Group Chat](docs/screenshots/groupchat.png) |
-
-| Settings | Profile |
-|----------|---------|
-| ![Settings](docs/screenshots/settings.png) | ![Profile](docs/screenshots/profile.png) |
-
----
-
 ## ✨ Features
 
 ### 💬 Messaging
