@@ -13,7 +13,7 @@
   [![Socket.io](https://img.shields.io/badge/Socket.io-4-010101?style=flat&logo=socket.io)](https://socket.io/)
   [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)](LICENSE)
   
-  [🚀 Live Demo](#) • [📖 Documentation](#) • [🐛 Report Bug](#)
+  [🚀 Live Demo](coming-soon) • [🐛 Report Bug](https://github.com/Honharpratapsingh/lazo/issues)
 </div>
 
 ---
