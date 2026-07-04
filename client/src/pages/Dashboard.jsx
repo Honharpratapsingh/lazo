@@ -208,7 +208,7 @@ export default function Dashboard() {
       <Link key={c.id} to={`/chat/${c.id}`} className="lazo-contact-item contact-hover">
         <div className="lazo-avatar-wrap">
           {c.avatar ? (
-            <img src={`${backendUrl}${c.avatar}`} alt="" className="lazo-avatar lazo-avatar-photo" />
+            <img src={c.avatar.startsWith('http') ? c.avatar : `${backendUrl}${c.avatar}`} alt="" className="lazo-avatar lazo-avatar-photo" style={{ width: '40px', height: '40px', maxWidth: '40px', maxHeight: '40px', borderRadius: '50%', objectFit: 'cover' }} />
           ) : (
             <div className="lazo-avatar">{initialLetter(c.name)}</div>
           )}

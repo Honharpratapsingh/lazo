@@ -494,7 +494,7 @@ export default function Chat() {
         </Link>
         <div className={`lazo-chat-avatar ${loading ? 'avatar-shimmer' : ''}`}>
           {!loading && peerAvatar ? (
-            <img src={`${backendUrl}${peerAvatar}`} alt="" className="lazo-chat-avatar-img" />
+            <img src={peerAvatar.startsWith('http') ? peerAvatar : `${backendUrl}${peerAvatar}`} alt="" className="lazo-chat-avatar-img" />
           ) : (
             !loading ? peerName.charAt(0).toUpperCase() : ''
           )}

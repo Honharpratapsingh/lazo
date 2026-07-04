@@ -25,7 +25,7 @@ export default function Profile() {
   }, []);
 
   const avatarSrc = previewUrl
-    || (user?.avatar ? `${backendUrl}${user.avatar}` : null);
+    || (user?.avatar ? (user.avatar.startsWith('http') ? user.avatar : `${backendUrl}${user.avatar}`) : null);
 
   const initial = (user?.name || 'U').charAt(0).toUpperCase();
 

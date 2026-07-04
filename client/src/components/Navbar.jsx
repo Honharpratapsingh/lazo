@@ -11,7 +11,9 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-  const avatarSrc = user?.avatar ? `${backendUrl}${user.avatar}` : null;
+  const avatarSrc = user?.avatar
+    ? (user.avatar.startsWith('http') ? user.avatar : `${backendUrl}${user.avatar}`)
+    : null;
 
   return (
     <header className="lazo-navbar stagger-1">
@@ -51,7 +53,7 @@ export default function Navbar() {
           title="Profile"
         >
           {avatarSrc ? (
-            <img src={avatarSrc} alt="Avatar" className="navbar-avatar-img" />
+            <img src={avatarSrc} alt="Avatar" className="navbar-avatar-img" style={{ width: '32px', height: '32px', maxWidth: '32px', maxHeight: '32px', borderRadius: '50%', objectFit: 'cover' }} />
           ) : (
             <div className="navbar-avatar-initial">
               {initialFromName(user?.name)}
