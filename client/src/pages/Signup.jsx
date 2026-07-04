@@ -173,7 +173,7 @@ export default function Signup() {
         <button
           type="button"
           className="btn-press"
-          onClick={() => window.location.href = 'http://localhost:5000/api/auth/google'}
+          onClick={() => window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/google`}
           style={{
             width: '100%',
             height: '52px',
