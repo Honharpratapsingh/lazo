@@ -30,9 +30,16 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
   contentSecurityPolicy: false, // CSP blocks cross-origin img/media loading in dev; disable for now
 }));
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://lazo-ruddy.vercel.app',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: allowedOrigins,
+    methods: ['GET', 'POST'],
     credentials: true,
   })
 );
@@ -71,7 +78,8 @@ app.get('/api/uploads/:filename', authMiddleware, (req, res) => {
 // Socket.io attached to same HTTP server
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: allowedOrigins,
+    methods: ['GET', 'POST'],
     credentials: true,
   },
 });

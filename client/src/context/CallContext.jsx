@@ -229,6 +229,7 @@ export function CallProvider({ children }) {
     if (!socket) return;
 
     const onIncomingCall = ({ signal, from, callerName: name, callType: type }) => {
+      console.log('incomingCall received:', { from, name, type });
       if (callState !== 'idle') {
         // Already in a call — auto-reject
         socket.emit('rejectCall', { to: from });

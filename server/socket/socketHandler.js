@@ -193,7 +193,9 @@ function socketHandler(io, socketMapFns = userSocketMapFns) {
 
     // ── WebRTC Signaling ─────────────────────────────────────────────────
     socket.on('callUser', ({ userToCall, signalData, from, callerName, callType }) => {
+      console.log('Call from', from, 'to', userToCall);
       const targetSocketId = getSocketId(userToCall);
+      console.log('Target socket:', targetSocketId);
       if (targetSocketId) {
         io.to(targetSocketId).emit('incomingCall', {
           signal: signalData,
@@ -201,6 +203,9 @@ function socketHandler(io, socketMapFns = userSocketMapFns) {
           callerName,
           callType,
         });
+      } else {
+        console.log('Call failed: target user not online, userId:', userToCall);
+        socket.emit('callRejected');
       }
     });
 
