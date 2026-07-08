@@ -15,7 +15,14 @@ passport.use(
       try {
         // 1. Find by googleId first
         let user = await User.findOne({ googleId: profile.id });
-        if (user) return done(null, user);
+        if (user) {
+          // Update avatar from Google if available
+          if (profile.photos?.[0]?.value && user.avatar !== profile.photos[0].value) {
+            user.avatar = profile.photos[0].value;
+            await user.save();
+          }
+          return done(null, user);
+        }
 
         // 2. Find by email
         const email = profile.emails?.[0]?.value;
