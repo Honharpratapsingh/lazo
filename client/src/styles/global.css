@@ -3016,3 +3016,143 @@ textarea {
   from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1); }
 }
+
+/* ═══════════════════════════════════════
+   MOBILE RESPONSIVE — ≤ 768px
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* ── Dashboard ── */
+  .lazo-dashboard-container {
+    padding: 0;
+  }
+
+  .lazo-search-wrap {
+    margin: 12px 12px 16px 12px;
+  }
+
+  /* ── Chat page — full screen on mobile ── */
+  .lazo-chat-page {
+    height: 100dvh;
+  }
+
+  /* ── Input bar fixed at bottom ── */
+  .lazo-chat-composer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+
+  /* ── Message list padding for fixed input ── */
+  .lazo-chat-messages {
+    padding-bottom: 80px;
+  }
+
+  /* ── Chat header tighter on mobile ── */
+  .lazo-chat-header {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .lazo-chat-peer-name {
+    font-size: 15px;
+  }
+
+  /* ── Navbar ── */
+  .lazo-navbar {
+    padding: 0 12px;
+  }
+
+  .lazo-navbar-brand {
+    font-size: 18px;
+  }
+
+  .lazo-navbar-right {
+    gap: 10px;
+  }
+
+  .lazo-navbar-user {
+    display: none;
+  }
+
+  /* ── Story bar ── */
+  .story-bar-container {
+    padding: 8px 12px;
+  }
+
+  /* ── AI Panel full width on mobile ── */
+  .sc-ai-panel {
+    left: 0;
+    right: 0;
+    border-radius: 16px 16px 0 0;
+  }
+
+  /* ── Settings page ── */
+  .settings-container {
+    padding: 16px;
+  }
+
+  /* ── Profile page ── */
+  .profile-container {
+    padding: 16px;
+  }
+
+  .profile-avatar-wrap {
+    width: 90px;
+    height: 90px;
+  }
+
+  /* ── Group chat settings panel — full width ── */
+  .lazo-settings-panel {
+    width: 100vw;
+  }
+
+  /* ── Composer row tighter gaps ── */
+  .lazo-composer-row {
+    gap: 6px;
+    height: 56px;
+    padding: 0 4px;
+  }
+
+  .lazo-chat-input {
+    font-size: 15px;
+  }
+
+  /* ── File preview strip ── */
+  .lazo-file-preview-strip {
+    margin: 0 8px;
+  }
+
+  /* ── Message bubbles ── */
+  .lazo-bubble {
+    max-width: 85%;
+  }
+
+  /* ── Lightbox ── */
+  .lazo-lightbox img {
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+
+  /* ── Call modal ── */
+  .call-modal {
+    width: 95vw;
+    max-width: 95vw;
+  }
+
+  /* ── Auth pages (login/signup) ── */
+  .sc-auth-card {
+    margin: 16px;
+    padding: 24px 16px;
+    width: auto;
+  }
+
+  /* ── Toast positioning ── */
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 80px;
+  }
+}
