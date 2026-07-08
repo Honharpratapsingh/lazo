@@ -13,7 +13,7 @@
   [![Socket.io](https://img.shields.io/badge/Socket.io-4-010101?style=flat&logo=socket.io)](https://socket.io/)
   [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)](LICENSE)
   
-  [🚀 Live Demo](coming-soon) • [🐛 Report Bug](https://github.com/Honharpratapsingh/lazo/issues)
+  [🚀 Live Demo](https://lazo-ruddy.vercel.app) • [🐛 Report Bug](https://github.com/Honharpratapsingh/lazo/issues)
 </div>
 
 ---
@@ -267,6 +267,16 @@ cd server && npm test
 - Messages: 14 test cases  
 - Encryption: 15 test cases
 - Total: **43 tests passing** ✅
+
+---
+
+## 🌐 Deployment
+
+| Service | Platform | URL |
+|---------|----------|-----|
+| Frontend | Vercel | https://lazo-ruddy.vercel.app |
+| Backend | Railway | https://lazo-production-938f.up.railway.app |
+| Database | MongoDB Atlas | Cloud hosted |
 
 ---
 
