@@ -76,6 +76,12 @@ function messageToJSON(doc) {
   o.id = o._id?.toString();
   delete o._id;
   delete o.__v;
+  // If senderId was populated (object), extract sender info and flatten back to string
+  if (o.senderId && typeof o.senderId === 'object' && o.senderId._id) {
+    o.senderName = o.senderId.name || null;
+    o.senderAvatar = o.senderId.avatar || null;
+    o.senderId = o.senderId._id.toString();
+  }
   return o;
 }
 
@@ -204,7 +210,12 @@ async function getMessages(req, res) {
     }
 
     const [messages, totalCount] = await Promise.all([
-      Message.find(pairFilter).sort({ createdAt: 1 }).skip(skip).limit(limit).exec(),
+      Message.find(pairFilter)
+        .sort({ createdAt: 1 })
+        .skip(skip)
+        .limit(limit)
+        .populate('senderId', 'name avatar')
+        .exec(),
       Message.countDocuments(pairFilter),
     ]);
 

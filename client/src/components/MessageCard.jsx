@@ -105,7 +105,7 @@ export default function MessageCard({
         <div className="lazo-msg-avatar-col">
           {senderAvatar ? (
             <img
-              src={`${backendUrl}${senderAvatar}`}
+              src={senderAvatar.startsWith('http') ? senderAvatar : `${backendUrl}${senderAvatar}`}
               alt=""
               className={`lazo-msg-avatar lazo-msg-avatar-photo ${!senderName || senderName === 'Unknown' ? 'avatar-shimmer' : ''}`}
             />

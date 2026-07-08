@@ -555,7 +555,7 @@ export default function Chat() {
                 message={{ ...m, message: m.decryptedText ?? m.message }}
                 currentUserId={currentUserId}
                 senderName={senderName}
-                senderAvatar={isSent ? user?.avatar : peerAvatar}
+                senderAvatar={isSent ? user?.avatar : (m.senderAvatar || peerAvatar)}
                 verified={m.verified}
                 onDestruct={handleManualDestruct}
                 onReact={handleReact}

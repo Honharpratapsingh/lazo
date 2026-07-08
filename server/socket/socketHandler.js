@@ -91,6 +91,13 @@ function socketHandler(io, socketMapFns = userSocketMapFns) {
 
         const savedMessage = toMessageJSON(saved);
 
+        // Attach sender info for avatar display
+        const senderUser = await User.findById(socket.userId, 'name avatar');
+        if (senderUser) {
+          savedMessage.senderName = senderUser.name || null;
+          savedMessage.senderAvatar = senderUser.avatar || null;
+        }
+
         if (groupId) {
           io.to(`group_${groupId}`).emit('receiveMessage', savedMessage);
         } else if (receiverId) {

@@ -27,6 +27,7 @@ export default function GroupChat() {
   const [destructAfter, setDestructAfter] = useState(3);
   const [isPeerTyping, setIsPeerTyping] = useState(false);
   const [groupDetails, setGroupDetails] = useState({ name: 'Group Chat', members: [] });
+  const [memberAvatars, setMemberAvatars] = useState({});
   const [timeLeftByMessage, setTimeLeftByMessage] = useState({});
   const [showAIPanel, setShowAIPanel] = useState(false);
   
@@ -68,6 +69,26 @@ export default function GroupChat() {
       .catch(() => {});
     return () => { cancelled = true; };
   }, [groupId, accessToken]);
+
+  // Build member avatar map from users list
+  useEffect(() => {
+    if (!accessToken) return;
+    let cancelled = false;
+    getUsers(accessToken)
+      .then((res) => {
+        if (cancelled) return;
+        const users = res.data?.data;
+        if (Array.isArray(users)) {
+          const avatarMap = {};
+          users.forEach((u) => {
+            avatarMap[String(u.id)] = u.avatar || null;
+          });
+          setMemberAvatars(avatarMap);
+        }
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [accessToken]);
 
   useEffect(() => {
     if (showSettings && accessToken) {
@@ -618,6 +639,7 @@ export default function GroupChat() {
                 message={{ ...m, message: m.decryptedText ?? m.message }}
                 currentUserId={currentUserId}
                 senderName={senderName}
+                senderAvatar={isSent ? user?.avatar : (m.senderAvatar || memberAvatars[sid] || null)}
                 verified={m.verified}
                 onDestruct={handleManualDestruct}
                 onReact={handleReact}
